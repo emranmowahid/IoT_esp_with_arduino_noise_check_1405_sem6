@@ -1,0 +1,40 @@
+#include <SoftwareSerial.h>
+
+SoftwareSerial espSerial(2, 3); // RX, TX
+
+void setup() {
+  Serial.begin(9600);
+  espSerial.begin(9600);
+  pinMode(5, OUTPUT);
+}
+
+void loop() {
+  if (espSerial.available()) {
+    String data = espSerial.readStringUntil('\n');
+    Serial.print("Received: ");
+    Serial.println(data);
+  }
+}
+
+
+
+    if (data.toInt() % 5 == 0) {
+      digitalWrite(5, HIGH);
+      delay(500);
+      digitalWrite(5, LOW);
+    }
+
+
+
+
+
+int count = 0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println(count++);
+  delay(100);
+}
